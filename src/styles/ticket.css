@@ -1,0 +1,230 @@
+/* src/styles/ticket.css */
+
+.ticket-screen {
+  min-height: 100vh;
+  background: #0c0c0e;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 48px;
+}
+
+.ticket-screen.loading {
+  align-items: center;
+}
+
+.ticket-spinner,
+.ticket-not-found {
+  color: #888;
+  font-family: 'Space Mono', monospace;
+  text-align: center;
+}
+
+.ticket-wrap {
+  width: 100%;
+  max-width: 400px;
+}
+
+/* Status banner */
+.ticket-status-banner {
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px 8px 0 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #fff;
+}
+
+/* THE TICKET CARD */
+.ticket-card {
+  background: #fafaf8;
+  border-radius: 0 0 20px 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+  color: #111;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px 16px;
+  background: #111;
+  color: #f5c518;
+}
+
+.ticket-brand {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.ticket-date {
+  font-size: 0.78rem;
+  color: #aaa;
+  font-family: 'Space Mono', monospace;
+}
+
+.ticket-divider {
+  height: 1px;
+  background: #ddd;
+  margin: 0 24px;
+}
+
+.ticket-divider.dashed {
+  border: none;
+  border-top: 2px dashed #ddd;
+  background: transparent;
+}
+
+/* THE BIG NUMBER */
+.ticket-main {
+  padding: 28px 24px 24px;
+  text-align: center;
+}
+
+.ticket-label-sm {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: #999;
+  font-family: 'Space Mono', monospace;
+}
+
+.ticket-number-big {
+  font-family: 'Space Mono', monospace;
+  font-size: clamp(2.8rem, 12vw, 3.8rem);
+  font-weight: 700;
+  color: #111;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  margin-top: 8px;
+  /* Make it pop */
+  text-shadow: 0 2px 0 rgba(0,0,0,0.08);
+}
+
+.ticket-code {
+  font-family: 'Space Mono', monospace;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #555;
+  letter-spacing: 0.2em;
+  margin-top: 6px;
+  background: #f0f0ee;
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 8px;
+}
+
+/* Details grid */
+.ticket-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding: 20px 24px;
+}
+
+.td-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.td-item:nth-child(odd) { border-right: 1px solid #eee; padding-right: 16px; }
+.td-item:nth-child(even) { padding-left: 16px; }
+.td-item:nth-child(3), .td-item:nth-child(4) { border-bottom: none; }
+
+.td-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #999;
+  font-family: 'Space Mono', monospace;
+}
+
+.td-value {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #111;
+  font-family: 'Space Mono', monospace;
+}
+
+.td-value.seat-num {
+  font-size: 1.6rem;
+  color: #f5c518;
+}
+
+/* Passenger section */
+.ticket-passenger {
+  padding: 16px 24px 8px;
+  text-align: center;
+}
+
+.passenger-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.passenger-index {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.82rem;
+  color: #777;
+  margin-top: 4px;
+}
+
+.ticket-driver {
+  text-align: center;
+  font-size: 0.78rem;
+  color: #999;
+  padding: 0 24px 20px;
+}
+
+/* Instructions */
+.ticket-instructions {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(245,197,24,0.08);
+  border: 1px solid rgba(245,197,24,0.2);
+  border-radius: 12px;
+  color: #ccc;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.ticket-instructions strong { color: #f5c518; }
+
+/* Actions */
+.ticket-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ticket-action-btn {
+  flex: 1;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+
+.ticket-action-btn.secondary {
+  background: #161618;
+  color: #f0f0f0;
+  border: 1px solid #2a2a2e;
+}
+
+.ticket-action-btn.secondary:hover {
+  border-color: #f5c518;
+  color: #f5c518;
+}
